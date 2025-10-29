@@ -38,7 +38,7 @@ Fail, Success
 #### Result:
 Success, Fail
 
-### T3.1: Firing fails on empty stores
+### T2.3: Firing is alternating between stores
 #### Pre-conditions:
 * GT4500 Spaceship is initialized:
     * First store has 0 torpedo
@@ -50,7 +50,7 @@ Success, Fail
 #### Result:
 Success, Success
 
-### T3.2: Firing fails on empty stores
+### T2.4: Firing is alternating between stores
 #### Pre-conditions:
 * GT4500 Spaceship is initialized:
     * First store has atleast 2 torpedo
@@ -62,7 +62,21 @@ Success, Success
 #### Result:
 Success, Success
 
-### T3.3: Firing fails on empty stores
+### T2.5: Firing is alternating between stores
+#### Pre-conditions:
+* GT4500 Spaceship is initialized:
+    * First store has at 1 torpedo
+    * First store has a failure rate of 0
+    * Second store has atleast 2 torpedo
+    * Second store has a failure rate of 0
+#### Steps:
+1. Fire a single torpedo
+2. Fire a single torpedo
+2. Fire a single torpedo
+#### Result:
+Success, Success, Success
+
+### T3: Firing fails on empty stores
 #### Pre-conditions:
 * GT4500 Spaceship is initialized:
     * First store has 0 torpedo
@@ -114,3 +128,27 @@ Success
 1. Fire all torpedo
 #### Result:
 Fail
+
+### T7.1: Firing fails if store is empty after last firing
+#### Pre-conditions:
+* GT4500 Spaceship is initialized:
+    * First store has 1 torpedo
+    * First store has a failure rate of 0
+    * Second store has 0 torpedo
+#### Steps:
+1. Fire torpedo torpedo
+2. Fire torpedo torpedo
+#### Result:
+Success, Fail
+
+### T7.2: Firing fails if store is empty after last firing
+#### Pre-conditions:
+* GT4500 Spaceship is initialized:
+    * First store has 0 torpedo
+    * Second store has 1 torpedo
+    * Second store has a failure rate of 0
+#### Steps:
+1. Fire torpedo torpedo
+2. Fire torpedo torpedo
+#### Result:
+Success, Fail
